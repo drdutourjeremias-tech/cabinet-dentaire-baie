@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cabinet dentaire de la Baie — Hilion</title>
+  <meta name="description" content="Cabinet dentaire de la Baie à Hilion (22120). Présentation de l’équipe, horaires et contact." />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.18);
+      --accent: #63c7d6; /* bleu “mer” */
+      --accent2:#9be4c2; /* vert “lande” */
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(99,199,214,.18), transparent 60%),
+                  radial-gradient(900px 650px at 80% 15%, rgba(155,228,194,.14), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .brand span{font-weight:700; letter-spacing:.2px}
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border: 1px solid transparent;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      border-color: var(--line);
+      background: rgba(255,255,255,.05);
+    }
+
+    .hero{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      min-height: 340px;
+      display:flex;
+      align-items:flex-end;
+      margin-top: 6px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(11,18,32,.15) 0%, rgba(11,18,32,.82) 70%, rgba(11,18,32,.95) 100%),
+        url("https://images.unsplash.com/photo-1575814712254-d9316a2f7b0e?auto=format&fit=crop&w=2400&q=70")
+        center/cover no-repeat;
+      transform: scale(1.03);
+    }
+    .hero .content{
+      position:relative;
+      padding: 28px;
+      width: 100%;
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      color: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+    }
+    h1{margin:14px 0 8px; font-size: clamp(28px, 4vw, 44px); line-height:1.12}
+    .subtitle{margin:0; color: var(--muted); max-width: 70ch}
+    .ctaRow{
+      display:flex; gap:12px; flex-wrap:wrap; margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration:none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 650;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(99,199,214,.22), rgba(155,228,194,.18));
+      border-color: rgba(155,228,194,.35);
+    }
+    .btn:hover{filter: brightness(1.05)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      margin: 18px 0 0;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    section{
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+    h2{margin:0 0 12px; font-size: 20px}
+    .muted{color: var(--muted)}
+
+    .team{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+    @media (max-width: 700px){
+      .team{grid-template-columns: 1fr}
+    }
+    .card{
+      display:flex; gap:12px; align-items:flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .avatar{
+      width:44px;height:44px;border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99,199,214,.55), rgba(155,228,194,.45));
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 800;
+      color: rgba(11,18,32,.95);
+      flex: 0 0 auto;
+    }
+    .card b{display:block}
+    .chipRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .chip{
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      color: rgba(255,255,255,.82);
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px){
+      .services{grid-template-columns: 1fr}
+    }
+    .svc{
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+    }
+    .svc h3{margin:0 0 6px; font-size: 16px}
+    .svc p{margin:0; color: var(--muted); font-size: 14px}
+
+    .hours{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+    .hours td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.88);
+      vertical-align: top;
+    }
+    .hours tr:last-child td{border-bottom:none}
+    .hours td:first-child{color: var(--muted); width: 44%}
+
+    .map{
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow:hidden;
+      height: 320px;
+      background: rgba(255,255,255,.06);
+    }
+    iframe{width:100%; height:100%; border:0}
+
+    footer{
+      margin: 18px 0 8px;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      text-align:center;
+    }
+    .legal{
+      max-width: 95ch;
+      margin: 10px auto 0;
+      color: rgba(255,255,255,.62);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Cabinet dentaire de la Baie</span>
+      </a>
+      <div class="navlinks">
+        <a href="#cabinet">Le cabinet</a>
+        <a href="#equipe">Équipe</a>
+        <a href="#soins">Soins</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <header id="top" class="hero">
+      <div class="content">
+        <div class="kicker">📍 Hilion (22120) • 2F rue du Domaine</div>
+        <h1>Cabinet dentaire de la Baie</h1>
+        <p class="subtitle">
+          Cabinet dentaire moderne à Hilion, en face de l’église de Saint-René.
+          Informations pratiques, équipe, horaires et contact.
+        </p>
+        <div class="ctaRow">
+          <a class="btn primary" href="tel:+33296338020">Appeler : 02 96 33 80 20</a>
+          <a class="btn" href="mailto:jsvioli@orange.fr">Écrire : jsvioli@orange.fr</a>
+          <a class="btn" href="#contact">Voir l’accès</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section id="cabinet">
+        <h2>Le cabinet</h2>
+        <p class="muted">
+          Le Cabinet dentaire de la Baie vous accueille à Hilion, dans un environnement
+          conçu pour des soins actuels et un parcours patient clair.
+        </p>
+        <div class="chipRow" aria-label="Atouts">
+          <span class="chip">Accueil &amp; accompagnement</span>
+          <span class="chip">Prévention</span>
+          <span class="chip">Soins conservateurs</span>
+          <span class="chip">Hygiène &amp; suivi</span>
+        </div>
+        <p class="muted" style="margin-top:12px">
+          Adresse : <b>2F rue du Domaine, 22120 Hilion</b> (en face de l’église de Saint-René).
+        </p>
+      </section>
+
+      <section id="horaires">
+        <h2>Horaires</h2>
+        <table class="hours" aria-label="Horaires d'ouverture">
+          <tr>
+            <td>Lundi</td>
+            <td>09:00–13:00 • 14:00–18:00</td>
+          </tr>
+          <tr>
+            <td>Mardi</td>
+            <td>09:00–13:00 • 14:00–18:00</td>
+          </tr>
+          <tr>
+            <td>Mercredi</td>
+            <td>09:00–13:00 • 14:00–18:00</td>
+          </tr>
+          <tr>
+            <td>Jeudi</td>
+            <td>09:00–13:00 • <span class="muted">fermé l’après-midi</span></td>
+          </tr>
+          <tr>
+            <td>Vendredi</td>
+            <td>09:00–13:00 • 14:00–18:00</td>
+          </tr>
+        </table>
+        <p class="muted" style="margin:12px 0 0">
+          Horaires indicatifs — pour une urgence ou un rendez-vous, contactez le cabinet.
+        </p>
+      </section>
+    </div>
+
+    <section id="equipe">
+      <h2>L’équipe</h2>
+      <div class="team" role="list">
+        <div class="card" role="listitem">
+          <div class="avatar">JV</div>
+          <div>
+            <b>Dr Violi Jean-Sébastien</b>
+            <div class="muted">Chirurgien-dentiste</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">AV</div>
+          <div>
+            <b>Dr Violi Aurore</b>
+            <div class="muted">Chirurgien-dentiste</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">JD</div>
+          <div>
+            <b>Dr Dutour Jérémias</b>
+            <div class="muted">Chirurgien-dentiste</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">M</div>
+          <div>
+            <b>Myriam</b>
+            <div class="muted">Secrétaire</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">B</div>
+          <div>
+            <b>Béatrice</b>
+            <div class="muted">Assistante dentaire</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">F</div>
+          <div>
+            <b>Fabienne</b>
+            <div class="muted">Assistante dentaire</div>
+          </div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="avatar">A</div>
+          <div>
+            <b>Agathe</b>
+            <div class="muted">Assistante dentaire</div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">
+        Astuce : si vous avez des photos professionnelles de l’équipe, on peut remplacer les “avatars”
+        par des portraits (meilleurs rendu et confiance).
+      </p>
+    </section>
+
+    <section id="soins">
+      <h2>Soins réalisés au cabinet</h2>
+      <p class="muted">
+        Exemple de soins couramment proposés dans un cabinet dentaire moderne (selon indication clinique).
+      </p>
+
+      <div class="services" role="list">
+        <div class="svc" role="listitem">
+          <h3>Prévention &amp; bilan</h3>
+          <p>Examen, conseils d’hygiène, suivi, dépistage.</p>
+        </div>
+        <div class="svc" role="listitem">
+          <h3>Détartrage</h3>
+          <p>Soins d’hygiène et prévention parodontale.</p>
+        </div>
+        <div class="svc" role="listitem">
+          <h3>Soins conservateurs</h3>
+          <p>Caries, restaurations (composites), protections.</p>
+        </div>
+        <div class="svc" role="listitem">
+          <h3>Endodontie</h3>
+          <p>Traitements de racines (selon diagnostic).</p>
+        </div>
+        <div class="svc" role="listitem">
+          <h3>Prothèses</h3>
+          <p>Couronnes, bridges, solutions prothétiques adaptées.</p>
+        </div>
+        <div class="svc" role="listitem">
+          <h3>Esthétique</h3>
+          <p>Solutions esthétiques et fonctionnelles (selon besoin).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; accès</h2>
+      <p class="muted" style="margin-top:0">
+        <b>2F rue du Domaine, 22120 Hilion</b> — en face de l’église de Saint-René.
+      </p>
+      <div class="ctaRow">
+        <a class="btn primary" href="tel:+33296338020">02 96 33 80 20</a>
+        <a class="btn" href="mailto:jsvioli@orange.fr">jsvioli@orange.fr</a>
+      </div>
+
+      <div class="map" style="margin-top:14px" aria-label="Carte">
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=2F%20rue%20du%20domaine%2022120%20Hilion&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Cabinet dentaire de la Baie — Hilion</div>
+      <div class="legal">
+        Informations générales : ce site ne remplace pas une consultation médicale.
+        En cas d’urgence, contactez le cabinet par téléphone.
+        <br/>
+        Photos d’ambiance : Unsplash (photo-1575814712254-d9316a2f7b0e) et Pexels (photo-35698459).
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
